@@ -6030,14 +6030,16 @@ export let lastBrightness = null;
 export const luxToBrightness = (l) => Math.max(0.05, Math.min(1, 0.05 + (0.95 * Math.log10(l + 1)) / 3));
 
 export function applyBrightness(force = false) {
-  if (!bridge) return;
+  if (!bridge?.setBrightness) return;
   let v = -1; // the phone's own setting
   if (torchOn === 'screen') v = 1;
   else if (nightOn) v = cfg.night?.brightness ?? 0.02;
   else if (cfg.display?.autoBrightness && lux != null) v = luxToBrightness(lux);
-  if (!force && lastBrightness != null && v >= 0 && lastBrightness >= 0 && Math.abs(v - lastBrightness) < 0.04) return;
-  lastBrightness = v;
-  try { bridge.setBrightness(v); } catch (_) {}
+  if (!force && lastBrightness != null && Math.abs(v - lastBrightness) < 0.04) return;
+  try {
+    bridge.setBrightness(v);
+    lastBrightness = v;
+  } catch (e) { console.error('Failed to set panel brightness', v, e); }
 }
 
 window.onAndroidSensor = (kind, value) => {
