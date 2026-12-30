@@ -245,8 +245,8 @@ W.clock = {
           if (face) face(now, h12);
           else setText(hh, h12 ? String(H % 12 || 12) : pad(H));
           setText(ap, h12 ? clockPeriod(now) : '');
-          mm.textContent = pad(now.getMinutes());
-          ss.textContent = cfg.display?.showSeconds === false ? '' : pad(now.getSeconds());
+          setText(mm, pad(now.getMinutes()));
+          setText(ss, cfg.display?.showSeconds === false ? '' : pad(now.getSeconds()));
           // the colon blinks once a second from here, not from a CSS animation: a running animation makes the browser draw a frame
           // on every display refresh (120 a second on some phones) for something that changes once a second.
           // Blinking colon off leaves it steady; no-colon-blink also stops the Terminal theme's animation
